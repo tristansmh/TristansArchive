@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaveGarage Codes — Automotive Build & Code Archive</title>
+
+    <!-- Typography: Space Grotesk (display), Inter (UI/body), JetBrains Mono (codes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =====================================================================
+           SAVEGARAGE CODES — DARK MATTE SHOWROOM DESIGN TOKENS
+           No neon glows, no blur orbs, no cheesy gradients.
+           Your 5-color palette is applied with surgical precision:
+             - Royal Blue:   #3B73DC
+             - Violet:       #9B51BE
+             - Magenta Pink: #F542A4
+             - Coral Rose:   #ED6B87
+             - Amber:        #DF8F41
+           ===================================================================== */
+        :root {
+            --bg-canvas:     #0E0F12;
+            --bg-surface:    #16181D;
+            --bg-elevated:   #1C1F26;
+            --bg-code:       #111318;
+            --border-hair:   #23262F;
+            --border-hover:  #363B48;
+            --text-primary:  #F4F5F7;
+            --text-secondary:#9A9FA8;
+            --text-muted:    #6A707C;
+
+            --accent-blue:   #3B73DC;
+            --accent-violet: #9B51BE;
+            --accent-pink:   #F542A4;
+            --accent-coral:  #ED6B87;
+            --accent-amber:  #DF8F41;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Card hover refinement — crisp hairline lift, zero glow */
+        .showroom-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hair);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .showroom-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .showroom-card .card-img {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .showroom-card:hover .card-img {
+            transform: scale(1.035);
+        }
+
+        /* Sticky frosted hairline bar */
+        .control-bar {
+            background-color: rgba(14, 15, 18, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-hair);
+            border-bottom: 1px solid var(--border-hair);
+        }
+
+        /* Subtle custom scrollbar for horizontal filter pills on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Modal transitions */
+        .modal-backdrop {
+            background-color: rgba(8, 9, 12, 0.82);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#3B73DC] selection:text-white">
+
+    <!-- Clean Hero Header with subtle inline SVG palm silhouette -->
+    <header class="relative overflow-hidden pt-10 pb-8 sm:pt-14 sm:pb-11 px-4 sm:px-6 lg:px-8" style="background-color: var(--bg-canvas);">
+        <!-- Understated Vice City / coastal palm silhouette (low opacity, zero neon) -->
+        <svg class="pointer-events-none select-none absolute right-2 sm:right-8 lg:right-16 bottom-0 w-44 sm:w-64 lg:w-72 h-auto opacity-[0.06]"
+             viewBox="0 0 280 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M168 220 C166 178, 160 138, 146 94 C144 88, 149 85, 152 90 C166 128, 174 170, 179 220 Z" fill="#F4F5F7"/>
+            <path d="M148 92 C122 68, 86 62, 54 78 C78 72, 108 78, 134 98 Z" fill="#F4F5F7"/>
+            <path d="M148 90 C118 52, 82 34, 42 40 C74 44, 106 58, 136 86 Z" fill="#F4F5F7"/>
+            <path d="M150 88 C134 44, 112 18, 82 8 C108 24, 128 50, 144 86 Z" fill="#F4F5F7"/>
+            <path d="M152 88 C164 44, 186 20, 218 12 C192 28, 172 52, 158 88 Z" fill="#F4F5F7"/>
+            <path d="M154 92 C184 58, 222 44, 260 52 C226 54, 194 66, 162 96 Z" fill="#F4F5F7"/>
+            <path d="M154 96 C188 80, 224 84, 252 108 C224 94, 192 92, 162 102 Z" fill="#F4F5F7"/>
+            <path d="M144 96 C116 98, 92 114, 76 138 C98 118, 122 108, 146 104 Z" fill="#F4F5F7"/>
+        </svg>
+
+        <div class="relative max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div>
+                <!-- Brand Name -->
+                <div class="mb-4">
+                    <span class="font-display font-bold text-base tracking-tight" style="color: var(--text-primary);">
+                        SaveGarage Codes
+                    </span>
+                </div>
+
+                <!-- Display Heading & One-Line Subtitle -->
+                <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.03em]"
+                    style="color: var(--text-primary);">
+                    Tristan’s Archive
+                </h1>
+                <p class="mt-2.5 text-sm sm:text-base" style="color: var(--text-secondary);">
+                    Browse builds, filter by class, copy the code.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Minimal Control Bar (Category Pills + Live Search) -->
+    <div class="control-bar sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- Category Filter Pills -->
+            <nav id="category-filters"
+                 class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0"
+                 role="tablist"
+                 aria-label="Filter vehicles by class">
+                <!-- Populated automatically from CATEGORIES -->
+            </nav>
+
+            <!-- Live Search Input -->
+            <div class="relative w-full md:w-64 lg:w-72 shrink-0">
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
+                     style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
+                </svg>
+                <input id="search-input"
+                       type="text"
+                       autocomplete="off"
+                       placeholder="Search car, class, or code..."
+                       class="w-full pl-9 pr-8 py-2 rounded-lg text-sm outline-none transition-colors"
+                       style="background-color: var(--bg-surface); border: 1px solid var(--border-hair); color: var(--text-primary);"
+                       onfocus="this.style.borderColor='#3B73DC'"
+                       onblur="this.style.borderColor='var(--border-hair)'">
+                <button id="clear-search"
+                        type="button"
+                        aria-label="Clear search"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full items-center justify-center text-xs hover:text-white cursor-pointer"
+                        style="color: var(--text-muted);">
+                    &times;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Showroom Grid -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <!-- Subtle results line -->
+        <div class="flex items-center justify-between mb-6">
+            <p id="results-label" class="text-xs font-medium uppercase tracking-wider" style="color: var(--text-muted);">
+                Showing 0 builds
+            </p>
+        </div>
+
+        <!-- 3-column Desktop / 2-column Tablet / 1-column Mobile Card Grid -->
+        <section id="vehicle-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated automatically from VEHICLES -->
+        </section>
+
+        <!-- Clean Empty State -->
+        <div id="empty-state"
+             class="hidden rounded-xl py-16 px-6 text-center"
+             style="background-color: var(--bg-surface); border: 1px solid var(--border-hair);">
+            <p class="font-display font-semibold text-lg mb-1" style="color: var(--text-primary);">
+                No matching vehicles found
+            </p>
+            <p class="text-sm mb-5" style="color: var(--text-secondary);">
+                Try a different keyword or switch back to all classes.
+            </p>
+            <button id="reset-filters-btn"
+                    type="button"
+                    class="px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                    style="background-color: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-hover);">
+                Reset Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="mt-14 px-4 sm:px-6 lg:px-8 py-8" style="border-top: 1px solid var(--border-hair);">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="color: var(--text-muted);">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-semibold text-sm" style="color: var(--text-primary);">SaveGarage Codes</span>
+                <span>&middot;</span>
+                <span>&copy; <span id="year"></span></span>
+            </div>
+            <span>Curated vehicle garage code archive</span>
+        </div>
+    </footer>
+
+    <!-- Distraction-Free Vehicle Detail Modal -->
+    <div id="detail-modal"
+         class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 modal-backdrop"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-title">
+        <div class="w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl"
+             style="background-color: var(--bg-surface); border: 1px solid var(--border-hover);">
+            <!-- Large 16:10 Image -->
+            <div class="relative aspect-[16/10] w-full overflow-hidden" style="background-color: var(--bg-code);">
+                <div id="modal-media" class="w-full h-full"></div>
+                <button id="modal-close"
+                        type="button"
+                        aria-label="Close vehicle details"
+                        class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer"
+                        style="background-color: rgba(14, 15, 18, 0.78); border: 1px solid rgba(255,255,255,0.14); color: #F4F5F7;">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"></path>
+                    </svg>
+                </button>
+                <span id="modal-badge"
+                      class="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium"
+                      style="background-color: rgba(14, 15, 18, 0.85); border: 1px solid rgba(255,255,255,0.12); color: #F4F5F7;">
+                </span>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 sm:p-7">
+                <h2 id="modal-title" class="font-display font-bold text-2xl sm:text-[26px] tracking-tight mb-2" style="color: var(--text-primary);">
+                </h2>
+                <p id="modal-description" class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--text-secondary);">
+                </p>
+
+                <!-- Prominent Code Box + Big Copy Button -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl"
+                     style="background-color: var(--bg-code); border: 1px solid var(--border-hair);">
+                    <div class="px-2">
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest mb-0.5" style="color: var(--text-muted);">
+                            Garage Code
+                        </span>
+                        <code id="modal-code" class="font-mono-code text-base sm:text-lg font-semibold tracking-wide" style="color: var(--text-primary);">
+                        </code>
+                    </div>
+                    <button id="modal-copy-btn"
+                            type="button"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-white transition-colors cursor-pointer shrink-0"
+                            style="background-color: var(--accent-blue);">
+                        <span>Copy Code</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Copy Toast Notification -->
+    <div id="toast"
+         class="fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium shadow-xl"
+         style="background-color: #1C1F26; border: 1px solid #363B48; color: #F4F5F7;">
+        <svg class="w-4 h-4 shrink-0" style="color: #22C55E;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span id="toast-text">Copied to clipboard</span>
+    </div>
+
+    <script>
+        /* =====================================================================
+           ★ SAVEGARAGE CODES — CODE-ONLY CONFIGURATION ★
+           Edit the two arrays below to add, remove, or update categories & cars.
+           No UI buttons needed — just save the file and refresh.
+           ===================================================================== */
+
+        /**
+         * 1. CATEGORIES
+         * Add a new class by copying any line below and assigning a unique id,
+         * display name, and hex color from your palette:
+         *   Royal Blue:   #3B73DC
+         *   Violet:       #9B51BE
+         *   Magenta Pink: #F542A4
+         *   Coral Rose:   #ED6B87
+         *   Amber:        #DF8F41
+         */
+        const CATEGORIES = [
+            { id: "supercars", name: "Supercars",   color: "#F542A4" },
+            { id: "muscle",    name: "Muscle",      color: "#DF8F41" },
+            { id: "tuners",    name: "Tuners",      color: "#3B73DC" },
+            { id: "offroad",   name: "Off-Road",    color: "#9B51BE" },
+            { id: "luxury",    name: "Luxury / SUV",color: "#ED6B87" }
+        ];
+
+        /**
+         * 2. VEHICLES
+         * Copy this template to add a new car:
+         *
+         *  {
+         *      id:          "unique-slug",
+         *      name:        "Vehicle Name",
+         *      category:    "supercars",         // must match an id in CATEGORIES
+         *      code:        "VCE-000-CODE",      // exact code users copy
+         *      image:       "https://...",       // high-res photo URL (fallback included)
+         *      description: "One-line build summary."
+         *  },
+         */
+        const VEHICLES = [
+            {
+                id:          "pegassi-torero-xo",
+                name:        "Pegassi Torero XO",
+                category:    "supercars",
+                code:        "LEO-905-TRXO",
+                image:       "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=85",
+                description: "Carbon track aero package with lowered active suspension and satin graphite forged wheels."
+            },
+            {
+                id:          "grotti-cheetah-classic",
+                name:        "Grotti Cheetah Classic",
+                category:    "supercars",
+                code:        "VCE-884-CHTH",
+                image:       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85",
+                description: "Coastal grand tourer finished in deep obsidian with five-spoke alloys and tan leather interior."
+            },
+            {
+                id:          "bravado-gauntlet-classic",
+                name:        "Bravado Gauntlet Classic",
+                category:    "muscle",
+                code:        "VCE-408-GNLT",
+                image:       "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=1200&q=85",
+                description: "Wide-stance street build featuring deep-dish chrome wheels, dual-exit exhaust, and stiffer sway bars."
+            },
+            {
+                id:          "vapid-dominator-gtx",
+                name:        "Vapid Dominator GTX",
+                category:    "muscle",
+                code:        "LEO-772-DMNX",
+                image:       "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=85",
+                description: "Modern coupe tuned for straight-line grip with vented hood, coilovers, and matte black splitter."
+            },
+            {
+                id:          "annis-elegy-rh8",
+                name:        "Annis Elegy RH8",
+                category:    "tuners",
+                code:        "VCE-219-ELGY",
+                image:       "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85",
+                description: "Balanced street-drift setup with responsive turbo mapping, wide arches, and track-spec tires."
+            },
+            {
+                id:          "pfister-comet-retro",
+                name:        "Pfister Comet Retro",
+                category:    "tuners",
+                code:        "VCE-640-CMTR",
+                image:       "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=85",
+                description: "Air-cooled inspired canyon carver with ducktail spoiler, brass calipers, and short-ratio gears."
+            },
+            {
+                id:          "canis-kamacho-4x4",
+                name:        "Canis Kamacho 4x4",
+                category:    "offroad",
+                code:        "GLD-530-KMCH",
+                image:       "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85",
+                description: "Lifted Everglades trail rig equipped with beadlock wheels, snorkel intake, and auxiliary roof rack."
+            },
+            {
+                id:          "benefactor-dubsta-luxe",
+                name:        "Benefactor Dubsta Luxe",
+                category:    "luxury",
+                code:        "VCE-315-DBST",
+                image:       "https://images.unsplash.com/photo-1520050206274-a1ae44613e6d?auto=format&fit=crop&w=1200&q=85",
+                description: "Stealth executive spec with dark tinted glass, brushed aluminum trim, and air-ride comfort tune."
+            }
+        ];
+
+        /* =====================================================================
+           APPLICATION LOGIC — No need to edit below this line
+           ===================================================================== */
+
+        let activeCategory = "all";
+        let searchQuery = "";
+        let toastTimer = null;
+
+        function escapeHTML(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function getCategory(id) {
+            return CATEGORIES.find(c => c.id === id) || { id, name: id, color: "#3B73DC" };
+        }
+
+        function getFallbackSVG(categoryId) {
+            const cat = getCategory(categoryId);
+            return `
+                <div class="w-full h-full flex flex-col items-center justify-center"
+                     style="background: linear-gradient(145deg, #16181D 0%, #111318 100%);">
+                    <svg class="w-28 h-auto opacity-55" viewBox="0 0 180 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M18 52L36 28C41 21 49 18 58 18H116C125 18 133 22 139 30L152 46L164 49C168 50 171 54 171 58V61C171 63 169 65 166 65H149M58 65H122M30 65H14C11 65 9 63 9 60V56C9 53 11 51 14 51H18Z"
+                              stroke="#9A9FA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="44" cy="65" r="10.5" fill="#16181D" stroke="${cat.color}" stroke-width="2.5"/>
+                        <circle cx="136" cy="65" r="10.5" fill="#16181D" stroke="${cat.color}" stroke-width="2.5"/>
+                    </svg>
+                    <span class="mt-3 text-[11px] font-mono-code tracking-wider uppercase" style="color: var(--text-muted);">
+                        ${escapeHTML(cat.name)}
+                    </span>
+                </div>
+            `;
+        }
+
+        function renderMedia(vehicle, imgClass = "card-img w-full h-full object-cover") {
+            const hasImage = vehicle.image && vehicle.image.trim().length > 0;
+            if (!hasImage) return getFallbackSVG(vehicle.category);
+            return `
+                <img src="${escapeHTML(vehicle.image)}"
+                     alt="${escapeHTML(vehicle.name)}"
+                     loading="lazy"
+                     class="${imgClass}"
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                <div class="hidden w-full h-full">${getFallbackSVG(vehicle.category)}</div>
+            `;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-text").textContent = message;
+            toast.classList.remove("opacity-0", "translate-y-2");
+            toast.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                toast.classList.remove("opacity-100", "translate-y-0");
+            }, 1900);
+        }
+
+        function copyText(text) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.setAttribute("readonly", "");
+            textarea.style.position = "absolute";
+            textarea.style.left = "-9999px";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast(`Copied ${text}`);
+            } catch (err) {
+                showToast("Copy failed");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function applyCopiedState(button, labelDefault = "Copy Code") {
+            const originalHTML = button.innerHTML;
+            const originalBg = button.style.backgroundColor;
+            button.style.backgroundColor = "#16A34A";
+            button.innerHTML = `
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span>Copied</span>
+            `;
+            setTimeout(() => {
+                button.style.backgroundColor = originalBg || "var(--accent-blue)";
+                button.innerHTML = originalHTML;
+            }, 1500);
+        }
+
+        function renderCategoryFilters() {
+            const nav = document.getElementById("category-filters");
+            const isAll = activeCategory === "all";
+
+            let html = `
+                <button type="button" role="tab" aria-selected="${isAll}" data-cat="all"
+                        class="cat-pill shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                        style="${isAll
+                            ? 'background-color: #F4F5F7; color: #0E0F12; border: 1px solid #F4F5F7;'
+                            : 'background-color: transparent; color: #9A9FA8; border: 1px solid #23262F;'}">
+                    <span>All</span>
+                    <span class="font-mono-code text-[11px] opacity-65">${VEHICLES.length}</span>
+                </button>
+            `;
+
+            CATEGORIES.forEach(cat => {
+                const count = VEHICLES.filter(v => v.category === cat.id).length;
+                const active = activeCategory === cat.id;
+                html += `
+                    <button type="button" role="tab" aria-selected="${active}" data-cat="${escapeHTML(cat.id)}"
+                            class="cat-pill shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                            style="${active
+                                ? `background-color: ${cat.color}1F; color: #F4F5F7; border: 1px solid ${cat.color};`
+                                : 'background-color: transparent; color: #9A9FA8; border: 1px solid #23262F;'}">
+                        <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${cat.color};"></span>
+                        <span>${escapeHTML(cat.name)}</span>
+                        <span class="font-mono-code text-[11px] opacity-60">${count}</span>
+                    </button>
+                `;
+            });
+
+            nav.innerHTML = html;
+
+            nav.querySelectorAll(".cat-pill").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeCategory = btn.dataset.cat;
+                    renderCategoryFilters();
+                    renderVehicles();
+                });
+            });
+        }
+
+        function renderVehicles() {
+            const grid = document.getElementById("vehicle-grid");
+            const emptyState = document.getElementById("empty-state");
+            const resultsLabel = document.getElementById("results-label");
+
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = VEHICLES.filter(v => {
+                const matchesCategory = activeCategory === "all" || v.category === activeCategory;
+                if (!matchesCategory) return false;
+                if (!q) return true;
+                const catName = getCategory(v.category).name.toLowerCase();
+                return (
+                    v.name.toLowerCase().includes(q) ||
+                    v.code.toLowerCase().includes(q) ||
+                    (v.description || "").toLowerCase().includes(q) ||
+                    catName.includes(q)
+                );
+            });
+
+            resultsLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "build" : "builds"}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(v => {
+                const cat = getCategory(v.category);
+                return `
+                    <article class="showroom-card rounded-xl overflow-hidden flex flex-col">
+                        <!-- Clickable 16:10 Image -->
+                        <button type="button"
+                                class="open-detail relative aspect-[16/10] w-full overflow-hidden text-left cursor-pointer block"
+                                data-id="${escapeHTML(v.id)}"
+                                aria-label="View details for ${escapeHTML(v.name)}"
+                                style="background-color: var(--bg-code);">
+                            ${renderMedia(v)}
+                            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium"
+                                  style="background-color: rgba(14, 15, 18, 0.84); border: 1px solid rgba(255,255,255,0.1); color: #F4F5F7;">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${cat.color};"></span>
+                                ${escapeHTML(cat.name)}
+                            </span>
+                        </button>
+
+                        <!-- Card Content -->
+                        <div class="p-5 flex-1 flex flex-col">
+                            <button type="button"
+                                    class="open-detail text-left cursor-pointer group"
+                                    data-id="${escapeHTML(v.id)}">
+                                <h2 class="font-display font-bold text-lg leading-snug tracking-tight mb-1.5 group-hover:underline"
+                                    style="color: var(--text-primary); text-underline-offset: 4px; text-decoration-color: ${cat.color};">
+                                    ${escapeHTML(v.name)}
+                                </h2>
+                            </button>
+                            <p class="text-sm leading-relaxed mb-5 flex-1" style="color: var(--text-secondary);">
+                                ${escapeHTML(v.description)}
+                            </p>
+
+                            <!-- Tactile Monospace Code Box + Copy Button -->
+                            <div class="flex items-center justify-between gap-2 pl-3 pr-1.5 py-1.5 rounded-lg"
+                                 style="background-color: var(--bg-code); border: 1px solid var(--border-hair);">
+                                <code class="font-mono-code text-[13px] font-semibold tracking-wide truncate"
+                                      style="color: var(--text-primary);">
+                                    ${escapeHTML(v.code)}
+                                </code>
+                                <button type="button"
+                                        class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-white shrink-0 transition-colors hover:opacity-90 cursor-pointer"
+                                        data-code="${escapeHTML(v.code)}"
+                                        style="background-color: var(--accent-blue);">
+                                    <span>Copy Code</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            // Attach copy handlers
+            grid.querySelectorAll(".copy-btn").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    copyText(btn.dataset.code);
+                    applyCopiedState(btn);
+                });
+            });
+
+            // Attach detail modal handlers
+            grid.querySelectorAll(".open-detail").forEach(el => {
+                el.addEventListener("click", () => openModal(el.dataset.id));
+            });
+        }
+
+        function openModal(vehicleId) {
+            const vehicle = VEHICLES.find(v => v.id === vehicleId);
+            if (!vehicle) return;
+            const cat = getCategory(vehicle.category);
+
+            document.getElementById("modal-media").innerHTML = renderMedia(vehicle, "w-full h-full object-cover");
+            document.getElementById("modal-badge").innerHTML = `
+                <span class="w-2 h-2 rounded-full" style="background-color: ${cat.color};"></span>
+                ${escapeHTML(cat.name)}
+            `;
+            document.getElementById("modal-title").textContent = vehicle.name;
+            document.getElementById("modal-description").textContent = vehicle.description;
+            document.getElementById("modal-code").textContent = vehicle.code;
+
+            const copyBtn = document.getElementById("modal-copy-btn");
+            copyBtn.dataset.code = vehicle.code;
+            copyBtn.style.backgroundColor = "var(--accent-blue)";
+            copyBtn.innerHTML = "<span>Copy Code</span>";
+
+            const modal = document.getElementById("detail-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("detail-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("year").textContent = new Date().getFullYear();
+
+            renderCategoryFilters();
+            renderVehicles();
+
+            const searchInput = document.getElementById("search-input");
+            const clearBtn = document.getElementById("clear-search");
+
+            searchInput.addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                clearBtn.classList.toggle("hidden", searchQuery.length === 0);
+                clearBtn.classList.toggle("flex", searchQuery.length > 0);
+                renderVehicles();
+            });
+
+            clearBtn.addEventListener("click", () => {
+                searchQuery = "";
+                searchInput.value = "";
+                clearBtn.classList.add("hidden");
+                clearBtn.classList.remove("flex");
+                searchInput.focus();
+                renderVehicles();
+            });
+
+            document.getElementById("reset-filters-btn").addEventListener("click", () => {
+                activeCategory = "all";
+                searchQuery = "";
+                searchInput.value = "";
+                clearBtn.classList.add("hidden");
+                clearBtn.classList.remove("flex");
+                renderCategoryFilters();
+                renderVehicles();
+            });
+
+            // Modal controls
+            document.getElementById("modal-close").addEventListener("click", closeModal);
+            document.getElementById("detail-modal").addEventListener("click", (e) => {
+                if (e.target === e.currentTarget) closeModal();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closeModal();
+            });
+            document.getElementById("modal-copy-btn").addEventListener("click", (e) => {
+                const btn = e.currentTarget;
+                copyText(btn.dataset.code);
+                applyCopiedState(btn);
+            });
+        });
+    </script>
+</body>
+</html>
